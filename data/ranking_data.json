@@ -1,5 +1,5 @@
 {
-  "gerado_em": "15/11/2026 13:43",
+  "gerado_em": "01/12/2026 14:28",
   "turnos": [
     {
       "aba": "Julho de 2026",
@@ -2785,6 +2785,17 @@
             2
           ],
           "data": "2026-11-14"
+        },
+        {
+          "atirador": "RENATO POLIZZI",
+          "total": 38,
+          "stations": [
+            20,
+            7,
+            6,
+            5
+          ],
+          "data": "2026-11-29"
         }
       ]
     }
