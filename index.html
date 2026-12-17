@@ -359,6 +359,16 @@ const LIMITE_PCT  = 93.0;                              // corte do handicap (reg
 const REGRA_NOVA_DESDE = [2026, 8];
 function regraNova(turno){ const o = ordemMes(turno.aba);
   return o[0] > REGRA_NOVA_DESDE[0] || (o[0] === REGRA_NOVA_DESDE[0] && o[1] >= REGRA_NOVA_DESDE[1]); }
+// Só o mês corrente do calendário é tratado como "em andamento" (⏳ parcial). Um mês que já
+// terminou antes de o calendário virar (prova única) entra aqui como "AAAA-MM" e passa a valer
+// como encerrado — o vencedor vira 👑 PONHADOR na hora. (Um turno com encerrado:true no JSON também conta.)
+const MESES_ENCERRADOS = ["2026-12"];
+function turnoEmAndamento(t, ord){
+  const hoje = new Date();
+  if(!(ord[0] === hoje.getFullYear() && ord[1] === hoje.getMonth() + 1)) return false;
+  if(t && t.encerrado === true) return false;
+  return !MESES_ENCERRADOS.includes(`${ord[0]}-${String(ord[1]).padStart(2,"0")}`);
+}
 // une grafias diferentes do mesmo atirador entre os meses (para a média e o histórico ligarem)
 const ALIAS_ATIRADOR = {
   "LUIZ H COKE":"LUIZ H. COKE", "RENATO POLLIZI":"RENATO POLIZZI", "FELIPE POTHOFF":"FELIPE POTTOFF",
@@ -844,8 +854,8 @@ async function gerarFlyer(k){
   try{ const img=await carregarImagem("logo.png"); const h=170, w=img.width*h/img.height;
     x.shadowColor="rgba(0,0,0,.55)"; x.shadowBlur=30; x.shadowOffsetY=10; x.drawImage(img,(W-w)/2,40,w,h);
     x.shadowColor="transparent"; x.shadowBlur=0; x.shadowOffsetY=0; }catch(_){}
-  const ord=(t.ordem&&t.ordem.length===2)?t.ordem:ordemMes(t.aba); const hoje=new Date();
-  const parcial = ord[0]===hoje.getFullYear() && ord[1]===(hoje.getMonth()+1);
+  const ord=(t.ordem&&t.ordem.length===2)?t.ordem:ordemMes(t.aba);
+  const parcial = turnoEmAndamento(t, ord);
   x.textAlign="center"; x.fillStyle="#e0b83c"; x.font=F("800",22); x.fillText("PONHADA'S CLAY LEAGUE  ·  CCTSP", W/2, 250);
   x.fillStyle="#e9ece6"; x.font=F("900",52); x.fillText(`Resultado de ${fmtTurno(t.aba)}${parcial?"  ⏳":""}`, W/2, 312);
   if(parcial){ x.fillStyle="#b9c0b2"; x.font=F("600",20); x.fillText("PARCIAL — mês ainda em andamento", W/2, 344); }
@@ -1050,7 +1060,6 @@ function renderTurno(){
 
 function ponhadoresDoMes(dados){
   const out=[];
-  const hoje=new Date(), anoAtual=hoje.getFullYear(), mesAtual=hoje.getMonth()+1;
   for(let k=0;k<dados.turnos.length;k++){
     const rk=rankingDoTurno(dados,k);
     if(!rk.length) continue;
@@ -1059,7 +1068,7 @@ function ponhadoresDoMes(dados){
     const t=dados.turnos[k];
     const ord=(t.ordem&&t.ordem.length===2)?t.ordem:ordemMes(t.aba);
     const key=`${ord[0]}-${String(ord[1]).padStart(2,"0")}`;
-    const emAndamento = (ord[0]===anoAtual && ord[1]===mesAtual);   // só o mês corrente é "parcial"
+    const emAndamento = turnoEmAndamento(t, ord);   // só o mês corrente (e não encerrado) é "parcial"
     out.push({key, aba:t.aba, atirador:w.atirador, emAndamento});
   }
   return out;
