@@ -1,5 +1,5 @@
 {
-  "gerado_em": "01/12/2026 14:28",
+  "gerado_em": "17/12/2026 10:47",
   "turnos": [
     {
       "aba": "Julho de 2026",
@@ -2796,6 +2796,267 @@
             5
           ],
           "data": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "aba": "Dezembro de 2026",
+      "ordem": [
+        2026,
+        12
+      ],
+      "pratos": 75,
+      "hc": 5,
+      "postos_max": [
+        15,
+        4,
+        6,
+        15,
+        10,
+        5,
+        15,
+        5
+      ],
+      "registros": [
+        {
+          "atirador": "BRUNO VERCIANI",
+          "total": 51,
+          "stations": [
+            10,
+            1,
+            5,
+            12,
+            8,
+            1,
+            10,
+            4
+          ],
+          "data": "2026-12-12"
+        },
+        {
+          "atirador": "LAMBERTO RAMENZONI",
+          "total": 51,
+          "stations": [
+            13,
+            1,
+            4,
+            14,
+            5,
+            3,
+            7,
+            4
+          ],
+          "data": "2026-12-12"
+        },
+        {
+          "atirador": "LUIZ FERNANDO AZZONI",
+          "total": 42,
+          "stations": [
+            11,
+            0,
+            0,
+            12,
+            4,
+            3,
+            10,
+            2
+          ],
+          "data": "2026-12-12"
+        },
+        {
+          "atirador": "JOÃO PEDRO ANDRADE",
+          "total": 54,
+          "stations": [
+            11,
+            1,
+            3,
+            15,
+            7,
+            3,
+            11,
+            3
+          ],
+          "data": "2026-12-12"
+        },
+        {
+          "atirador": "RAFAEL ANDRADE",
+          "total": 52,
+          "stations": [
+            12,
+            1,
+            2,
+            13,
+            6,
+            4,
+            9,
+            5
+          ],
+          "data": "2026-12-12"
+        },
+        {
+          "atirador": "LUIZ H. COKE",
+          "total": 44,
+          "stations": [
+            10,
+            2,
+            3,
+            10,
+            6,
+            2,
+            8,
+            3
+          ],
+          "data": "2026-12-12"
+        },
+        {
+          "atirador": "LUIS H. NEVES",
+          "total": 51,
+          "stations": [
+            10,
+            1,
+            5,
+            12,
+            7,
+            2,
+            9,
+            5
+          ],
+          "data": "2026-12-12"
+        },
+        {
+          "atirador": "FAROUK MUHIEDDINE",
+          "total": 54,
+          "stations": [
+            14,
+            1,
+            4,
+            13,
+            7,
+            3,
+            9,
+            3
+          ],
+          "data": "2026-12-12"
+        },
+        {
+          "atirador": "DANTE CARRARO",
+          "total": 43,
+          "stations": [
+            9,
+            1,
+            4,
+            11,
+            7,
+            2,
+            9,
+            0
+          ],
+          "data": "2026-12-12"
+        },
+        {
+          "atirador": "RENATO POLIZZI",
+          "total": 52,
+          "stations": [
+            11,
+            3,
+            4,
+            8,
+            6,
+            4,
+            12,
+            4
+          ],
+          "data": "2026-12-12"
+        },
+        {
+          "atirador": "FELIPE POTTHOFF",
+          "total": 54,
+          "stations": [
+            14,
+            1,
+            4,
+            13,
+            6,
+            4,
+            7,
+            5
+          ],
+          "data": "2026-12-12"
+        },
+        {
+          "atirador": "RICARDO MEIRELLES",
+          "total": 37,
+          "stations": [
+            10,
+            1,
+            2,
+            6,
+            5,
+            3,
+            7,
+            3
+          ],
+          "data": "2026-12-12"
+        },
+        {
+          "atirador": "EMERSON GABRIEL",
+          "total": 42,
+          "stations": [
+            9,
+            1,
+            2,
+            10,
+            5,
+            4,
+            8,
+            3
+          ],
+          "data": "2026-12-12"
+        },
+        {
+          "atirador": "RICARDO LANDSKRON",
+          "total": 35,
+          "stations": [
+            6,
+            0,
+            2,
+            5,
+            8,
+            2,
+            8,
+            4
+          ],
+          "data": "2026-12-12"
+        },
+        {
+          "atirador": "RENATO ABUCHAM",
+          "total": 42,
+          "stations": [
+            11,
+            0,
+            1,
+            11,
+            7,
+            4,
+            7,
+            1
+          ],
+          "data": "2026-12-12"
+        },
+        {
+          "atirador": "MARCELO VALENTE",
+          "total": 38,
+          "stations": [
+            8,
+            1,
+            3,
+            9,
+            4,
+            4,
+            6,
+            3
+          ],
+          "data": "2026-12-12"
         }
       ]
     }
